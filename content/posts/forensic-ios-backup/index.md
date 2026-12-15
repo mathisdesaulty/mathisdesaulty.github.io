@@ -106,7 +106,7 @@ Techniquement ça marche pas trop mal, est ce qu'il y aurait pas une manière d'
 
 ## iLEAPP 
 
-C'est un outil que l'on ne va pas voir qu'une seul fois, il est conseillé pour débuter en forensic sur iOS pour sa simplicité d'utilisation, mais nous verrons qu'il possède des limitations.
+C'est un outil que l'on ne va pas voir qu'une seule fois, il est conseillé pour débuter en forensic sur iOS pour sa simplicité d'utilisation, mais nous verrons qu'il possède des limitations.
 
 Techniquement, il parse l'entièreté de la backup pour y trouver des artefacts connus et les mets en forme pour les lire plus confortablement.
 
