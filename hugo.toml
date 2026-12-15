@@ -5,7 +5,7 @@ title = "Solar1sss"
 theme = "nullbyte"
 
 [params]
-  author = "pseudo"
+  author = "P3P3"
   description = "Analyses de malwares, reverse engineering et notes de sécurité offensive."
   tagline = "Comprendre l'attaque pour mieux défendre."
   mainSections = ["posts", "writeups"]   # sections affichées sur l'accueil
@@ -50,7 +50,7 @@ theme = "nullbyte"
   weight = 6
 [[menus.main]]
   name = "github"
-  url = "https://github.com/pseudo"
+  url = "https://github.com/mathisdesaulty"
   weight = 7
 [[menus.main]]
   name = "rss"
