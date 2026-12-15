@@ -2,9 +2,9 @@
 date = '2026-02-01T18:26:35+01:00'
 draft = false
 title = 'CRT_Start'
-categories = ["Forensic"]
+categories = ["Reverse"]
 tags = ["Intro"]
-description = "L'un des premiers challenge de forensic sur la plateforme Hackropole"
+description = "HACKDAY 2026 : Analyse dynamique d'un binaire ELF..."
 +++
  
 ## Le chall

@@ -4,7 +4,7 @@ title = 'Cap_ou_pcap'
 draft = false
 categories = ["Forensic"]
 tags = ["Intro"]
-description = "L'un des premiers challenge de forensic sur la plateforme Hackropole"
+description = "FCSC 2020: Voici la capture d’une communication réseau entre deux postes. Un fichier a été échangé et vous devez le retrouver. Le flag est présent dans le contenu du fichier..."
 +++
 
 Le challenge nous donne simplement un fichier pcap dans lequel nous pouvons voir une communication entre deux machines. 

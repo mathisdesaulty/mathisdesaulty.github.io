@@ -4,7 +4,7 @@ date: 2025-12-09T20:00:00+01:00
 draft: false
 categories: ["misc"]
 tags: ["Easy"]
-description: "Challenge du XMAS Root-Me"
+description: "XMAS Root-Me : Investigation d'une archive chiffrée."
 ---
 
 # 1-Prendre les informations
