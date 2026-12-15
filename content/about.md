@@ -2,7 +2,7 @@
 title: "À propos"
 ---
 
-Je m'appelle P3P3. Je m'intéresse à l'analyse de malwares, au reverse engineering
-et à la sécurité offensive. Ce blog rassemble mes analyses et mes notes de travail.
+Je suis P3P3. Je m'intéresse au DFIR, à l'analyse de malwares, à la crypto et à tout ce qui peut me permettre d'en apprendre plus sur la cyber =).
+Merci d'être passé ! N'hésitez pas à suivre mon [flux RSS](https://mathisdesaulty.github.io/index.xml)...
 
-Contact : [github.com/P3P3](https://github.com/P3P3)
+Contact : [github.com/mathisdesaulty](https://github.com/mathisdesaulty)

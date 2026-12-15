@@ -6,7 +6,7 @@ theme = "nullbyte"
 
 [params]
   author = "P3P3"
-  description = "Analyses de malwares, reverse engineering et notes de sécurité offensive."
+  description = "Forensic | Analyses de malwares | Reverse engineering | Cryptographie"
   tagline = "Comprendre l'attaque pour mieux défendre."
   mainSections = ["posts", "writeups"]   # sections affichées sur l'accueil
   homePosts = 15
