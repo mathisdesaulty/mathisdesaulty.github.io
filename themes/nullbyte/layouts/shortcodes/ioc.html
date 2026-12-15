@@ -1,0 +1,3 @@
+{{- /* Défange un indicateur : {{< ioc "http://evil.com/a" >}} donne hxxp://evil[.]com/a */ -}}
+{{- $s := replace (replaceRE "^http" "hxxp" (.Get 0)) "." "[.]" -}}
+<code class="ioc">{{ $s }}</code>

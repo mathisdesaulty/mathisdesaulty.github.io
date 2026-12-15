@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ $sections := partial "sections.html" . }}
+{{ $posts := where site.RegularPages "Section" "in" $sections }}
+{{ $n := site.Params.homePosts | default 15 }}
+{{ range first $n $posts }}
+  {{ partial "post-summary.html" . }}
+{{ else }}
+  <p class="empty">Aucun contenu publié pour l'instant. Crée le premier avec <code>hugo new content posts/mon-article.md</code> ou <code>hugo new content writeups/ma-box.md</code>, puis passe <code>draft: false</code>.</p>
+{{ end }}
+{{ if gt (len $posts) $n }}
+  <p class="more"><a href="{{ "archives/" | relURL }}">plus d'articles ↓</a></p>
+{{ end }}
+{{ end }}

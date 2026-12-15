@@ -1,0 +1,11 @@
+{{- $p := .page -}}
+{{- $sections := partial "sections.html" . -}}
+<p class="meta">
+  {{ if gt (len $sections) 1 }}{{ with $p.FirstSection }}<span class="kind kind-{{ $p.Section }}">{{ .LinkTitle }}</span>{{ end }}{{ end }}
+  <a class="date" href="{{ $p.RelPermalink }}" title="Lien permanent"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time></a>
+  {{ with $p.Params.platform }}<span>{{ . }}</span>{{ end }}
+  {{ with $p.Params.os }}<span>{{ . }}</span>{{ end }}
+  {{ with $p.Params.difficulty }}<span>{{ . }}</span>{{ end }}
+  {{ with $p.Params.author }}<span>{{ . }}</span>{{ else }}{{ with site.Params.author }}<span>{{ . }}</span>{{ end }}{{ end }}
+  {{ if .full }}<span>{{ $p.ReadingTime }} min de lecture</span>{{ end }}
+</p>

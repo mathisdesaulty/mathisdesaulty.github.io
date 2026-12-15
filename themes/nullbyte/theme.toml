@@ -1,0 +1,4 @@
+name = "nullbyte"
+license = "MIT"
+description = "Thème Hugo minimaliste pour un blog de recherche en sécurité"
+min_version = "0.128.0"

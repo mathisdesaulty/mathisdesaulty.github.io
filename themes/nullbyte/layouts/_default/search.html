@@ -1,0 +1,52 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+<label class="sr-only" for="q">Rechercher dans les articles</label>
+<input id="q" class="search-input" type="search" placeholder="kerberos, yara, agent tesla…" autocomplete="off" spellcheck="false">
+<p id="status" class="meta" aria-live="polite"></p>
+<ul id="results" class="archive"></ul>
+<script>
+(async () => {
+  const q = document.getElementById("q");
+  const res = document.getElementById("results");
+  const status = document.getElementById("status");
+  let data = [];
+  try {
+    const r = await fetch({{ "index.json" | relURL }});
+    data = await r.json();
+  } catch (e) {
+    status.textContent = "Index de recherche introuvable : ajoute \"JSON\" aux sorties de la page d'accueil dans hugo.toml.";
+    return;
+  }
+  const initial = new URLSearchParams(location.search).get("q");
+  if (initial) q.value = initial;
+  function run() {
+    const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    res.replaceChildren();
+    if (!terms.length) { status.textContent = ""; return; }
+    const hits = data.filter(p => {
+      const hay = [p.title, p.kind, p.platform, p.summary, p.content, (p.tags || []).join(" ")].join(" ").toLowerCase();
+      return terms.every(t => hay.includes(t));
+    });
+    status.textContent = hits.length
+      ? hits.length + (hits.length > 1 ? " résultats" : " résultat")
+      : "Aucun résultat. Essaie un autre mot-clé.";
+    for (const p of hits) {
+      const li = document.createElement("li");
+      const t = document.createElement("time");
+      t.textContent = p.date;
+      const a = document.createElement("a");
+      a.href = p.url;
+      a.textContent = p.title;
+      const k = document.createElement("span");
+      k.className = "kind-plain";
+      k.textContent = p.kind;
+      li.append(t, a, k);
+      res.append(li);
+    }
+  }
+  q.addEventListener("input", run);
+  run();
+  q.focus();
+})();
+</script>
+{{ end }}

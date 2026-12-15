@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{ $isPost := in (partial "sections.html" .) .Section }}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    {{ if $isPost }}{{ partial "meta.html" (dict "page" . "full" true) }}{{ end }}
+  </header>
+  {{ if and .Params.toc (gt (len .TableOfContents) 40) }}
+  <details class="toc" open>
+    <summary>Sommaire</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{ end }}
+  <div class="content">
+    {{ .Content }}
+  </div>
+  {{ with .GetTerms "tags" }}
+  <ul class="tags" aria-label="Tags">
+    {{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}
+  </ul>
+  {{ end }}
+  {{ if $isPost }}
+  <nav class="post-nav" aria-label="Autres articles">
+    <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
+    <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

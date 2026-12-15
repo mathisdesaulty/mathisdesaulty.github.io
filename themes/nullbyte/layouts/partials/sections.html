@@ -1,0 +1,3 @@
+{{- /* Renvoie la liste des sections affichées comme contenu (articles, write-ups…) */ -}}
+{{- $s := site.Params.mainSections | default (slice (site.Params.mainSection | default "posts")) -}}
+{{- return $s -}}

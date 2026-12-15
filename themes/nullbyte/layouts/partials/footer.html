@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <div class="stripes stripes-thin" aria-hidden="true"></div>
+  {{ with site.Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+  <p class="footer-links">
+    <span>© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
+    <a href="{{ "index.xml" | relURL }}">rss</a>
+  </p>
+</footer>

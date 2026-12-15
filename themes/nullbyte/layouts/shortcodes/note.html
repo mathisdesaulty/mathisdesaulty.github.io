@@ -1,0 +1,5 @@
+{{- /* {{< note >}}texte{{< /note >}} ou {{< note "Attention" >}}texte{{< /note >}} */ -}}
+<aside class="note">
+  {{ with .Get 0 }}<p class="note-title">{{ . }}</p>{{ end }}
+  {{ .Inner | markdownify }}
+</aside>

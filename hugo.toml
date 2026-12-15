@@ -1,0 +1,58 @@
+baseURL = "https://pseudo.github.io/"
+languageCode = "fr-fr"
+defaultContentLanguage = "fr"
+title = "Solar1sss"
+theme = "nullbyte"
+
+[params]
+  author = "pseudo"
+  description = "Analyses de malwares, reverse engineering et notes de sécurité offensive."
+  tagline = "Comprendre l'attaque pour mieux défendre."
+  mainSections = ["posts", "writeups"]   # sections affichées sur l'accueil
+  homePosts = 15
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # JSON = index pour la recherche
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.highlight]
+    noClasses = false              # couleurs gérées par le CSS du thème (clair/sombre)
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[[menus.main]]
+  name = "articles"
+  url = "/posts/"
+  weight = 1
+[[menus.main]]
+  name = "write-ups"
+  url = "/writeups/"
+  weight = 2
+[[menus.main]]
+  name = "archives"
+  url = "/archives/"
+  weight = 3
+[[menus.main]]
+  name = "tags"
+  url = "/tags/"
+  weight = 4
+[[menus.main]]
+  name = "à propos"
+  url = "/about/"
+  weight = 5
+[[menus.main]]
+  name = "rechercher"
+  url = "/search/"
+  weight = 6
+[[menus.main]]
+  name = "github"
+  url = "https://github.com/pseudo"
+  weight = 7
+[[menus.main]]
+  name = "rss"
+  url = "/index.xml"
+  weight = 8

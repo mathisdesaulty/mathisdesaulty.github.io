@@ -1,0 +1,10 @@
+<article class="entry">
+  <h2 class="entry-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  {{ partial "meta.html" (dict "page" . "full" false) }}
+  {{ with .Description }}
+    <p class="entry-summary">{{ . }}</p>
+  {{ else }}
+    <p class="entry-summary">{{ .Summary | plainify | truncate 160 }}</p>
+  {{ end }}
+  <a class="read-more" href="{{ .RelPermalink }}" aria-label="Lire la suite : {{ .Title }}">lire la suite →</a>
+</article>
