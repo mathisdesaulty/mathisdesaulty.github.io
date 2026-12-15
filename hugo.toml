@@ -7,7 +7,7 @@ theme = "nullbyte"
 [params]
   author = "P3P3"
   description = "Forensic | Analyses de malwares | Reverse engineering | Cryptographie"
-  tagline = "Comprendre l'attaque pour mieux défendre."
+  tagline = "Maverick, it's not your flying, it's your attitude. The enemy's dangerous, but right now you're worse."
   mainSections = ["posts", "writeups"]   # sections affichées sur l'accueil
   homePosts = 15
 
