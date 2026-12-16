@@ -1,7 +1,7 @@
 ---
 title: "Forensic iOS 2/3 : Sysdiagnose"
 date: 2026-10-15
-draft: true
+draft: false
 author: ""
 tags: ["forensic", "ios", "mobile"]
 platform: "iOS"
