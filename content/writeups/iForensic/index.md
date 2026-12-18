@@ -1,7 +1,7 @@
 ---
 title: "Forensic iOS 3/3 — FCSC : iForensic"
 date: 2026-12-18
-draft: true
+draft: false
 tags: ["FCSC", "forensic", "iOS", "iLEAPP", "hackropole"]
 categories: ["Hard"]
 summary: "Write-up de la série iForensic du FCSC : analyse d'une sauvegarde iTunes et d'un sysdiagnose d'iPhone compromis."
