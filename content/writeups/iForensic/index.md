@@ -4,7 +4,7 @@ date: 2026-12-18
 draft: false
 tags: ["FCSC", "forensic", "iOS", "iLEAPP", "hackropole"]
 categories: ["Hard"]
-summary: "Write-up de la série iForensic du FCSC : analyse d'une sauvegarde iTunes et d'un sysdiagnose d'iPhone compromis."
+summary: "Write-up de la série iForensic du FCSC : analyse d’une sauvegarde iTunes et d’un sysdiagnose d’iPhone compromis."
 ---
 
 Ce post est la suite des précédents, ["Forensic iOS 1/3 : Backup"](/posts/forensic-ios-backup/) et ["Forensic iOS 2/3 : Sysdiagnose"](/posts/forensic-ios-sysdiagnose/), que je vous conseille d'aller lire avant celui-ci.
