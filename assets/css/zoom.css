@@ -1,0 +1,21 @@
+/* ---------- Agrandissement des images au clic ---------- */
+.content img.zoomable { cursor: zoom-in; }
+
+.img-zoom {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 95vw;
+  max-height: 95vh;
+  cursor: zoom-out;
+}
+.img-zoom::backdrop { background: rgba(0, 0, 0, 0.8); }
+.img-zoom img {
+  display: block;
+  max-width: 95vw;
+  max-height: 95vh;
+  width: auto;
+  height: auto;
+  border: 2px solid var(--navy);
+  box-shadow: var(--shadow);
+}

@@ -19,6 +19,10 @@
 {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
 {{ $i18nCss := resources.Get "css/i18n.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $i18nCss.RelPermalink }}" integrity="{{ $i18nCss.Data.Integrity }}">
+{{ $zoomCss := resources.Get "css/zoom.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $zoomCss.RelPermalink }}" integrity="{{ $zoomCss.Data.Integrity }}">
+{{ if .IsPage }}{{ $zoomJs := resources.Get "js/zoom.js" | minify | fingerprint }}
+<script defer src="{{ $zoomJs.RelPermalink }}" integrity="{{ $zoomJs.Data.Integrity }}"></script>{{ end }}
 {{- /* Versions traduites de cette page (référencement multilingue) */ -}}
 {{ if .IsTranslated }}{{ range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}{{ end }}
