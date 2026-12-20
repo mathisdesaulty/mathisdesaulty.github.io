@@ -30,6 +30,7 @@ Les backups peuvent être chiffrés ou non. Si vous avez un backup chiffré, c'e
 * Les données Santé (HealthKit) et HomeKit
 * L'historique quasiment complet (temps de rétention) des sites web consultés (Safari)
 * L'historique d'appels
+* ...
 
 Pour ce qui est des backups non chiffrés, elles contiennent moins d'informations, les plus importantes sont :
 

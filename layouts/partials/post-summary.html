@@ -6,5 +6,5 @@
   {{ else }}
     <p class="entry-summary">{{ .Summary | plainify | htmlUnescape }}</p>
   {{ end }}
-  <a class="read-more" href="{{ .Params.externalLink | default .RelPermalink }}" aria-label="Lire la suite : {{ .Title }}">lire la suite →</a>
+  <a class="read-more" href="{{ .Params.externalLink | default .RelPermalink }}" aria-label="{{ i18n "readMoreLabel" }}{{ .Title }}">{{ i18n "readMore" }}</a>
 </article>

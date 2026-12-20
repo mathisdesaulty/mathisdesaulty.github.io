@@ -1,0 +1,4 @@
+{{- /* Petit badge "EN" sur les pages françaises qui ont une traduction anglaise */ -}}
+{{- if and (eq site.Language.Lang "fr") .IsTranslated -}}
+<span class="lang-badge" title="{{ i18n "availableIn" }}">EN</span>
+{{- end -}}

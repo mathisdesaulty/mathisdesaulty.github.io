@@ -1,0 +1,47 @@
+/* ---------- Multilingue (FR / EN) ---------- */
+
+/* Sélecteur de langue dans la barre latérale */
+.lang-switch {
+  font-family: var(--pixel);
+  font-size: 0.72rem;
+  margin: 0 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.lang-switch a,
+.lang-switch .current {
+  padding: 0.05rem 0.4rem;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.lang-switch a { color: var(--navy); border: 1px solid var(--rule); }
+.lang-switch a:hover { color: var(--paper); background: var(--sun); border-color: var(--sun); }
+.lang-switch .current { background: var(--navy); color: var(--paper); border: 1px solid var(--navy); }
+.lang-switch .sep { color: var(--muted); }
+
+/* Badge "EN" sur les articles français traduits */
+.lang-badge {
+  display: inline-block;
+  font-family: var(--pixel);
+  font-size: 0.6rem;
+  padding: 0.05rem 0.35rem;
+  line-height: 1.5;
+  background: var(--sun);
+  color: var(--paper);
+  flex: none;
+}
+.archive .lang-badge { margin-left: 0.5rem; }
+
+/* Bandeau "existe aussi en …" en haut d'un article */
+.translation-note {
+  font-size: 0.85rem;
+  padding: 0.6rem 0.9rem;
+  margin: 0 0 1.5rem;
+  background: var(--paper-deep);
+  border-left: 4px solid var(--sun);
+}
+.translation-note a { font-weight: 600; }
+
+/* Intro de la page d'accueil (EN) */
+.home-intro { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--rule); }

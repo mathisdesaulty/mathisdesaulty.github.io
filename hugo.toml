@@ -1,12 +1,11 @@
 baseURL = "https://mathisdesaulty.github.io/"
-languageCode = "fr-fr"
 defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = false   # FR reste à la racine, EN sous /en/
 title = "Solar1sss"
 theme = "nullbyte"
 
 [params]
   author = "P3P3"
-  description = "Forensic | Analyses de malwares | Reverse engineering | Cryptographie"
   tagline = "Maverick, it's not your flying, it's your attitude. The enemy's dangerous, but right now you're worse."
   mainSections = ["posts", "writeups"]   # sections affichées sur l'accueil
   homePosts = 15
@@ -24,35 +23,82 @@ theme = "nullbyte"
     startLevel = 2
     endLevel = 3
 
-[[menus.main]]
+# ---------- Langues ----------
+# Le français est la langue par défaut (URLs inchangées).
+# L'anglais est servi sous /en/ : seules les pages qui ont un fichier
+# *.en.md (ex. index.en.md dans un bundle) y apparaissent.
+[languages.fr]
+  languageCode = "fr-fr"
+  languageName = "Français"
+  weight = 1
+  [languages.fr.params]
+    description = "Forensic | Analyses de malwares | Reverse engineering | Cryptographie"
+
+[languages.en]
+  languageCode = "en-us"
+  languageName = "English"
+  weight = 2
+  [languages.en.params]
+    description = "Forensics | Malware analysis | Reverse engineering | Cryptography"
+
+[[languages.fr.menus.main]]
   name = "articles"
   url = "/posts/"
   weight = 1
-[[menus.main]]
+[[languages.fr.menus.main]]
   name = "write-ups"
   url = "/writeups/"
   weight = 2
-[[menus.main]]
+[[languages.fr.menus.main]]
   name = "archives"
   url = "/archives/"
   weight = 3
-[[menus.main]]
+[[languages.fr.menus.main]]
   name = "tags"
   url = "/tags/"
   weight = 4
-[[menus.main]]
+[[languages.fr.menus.main]]
   name = "à propos"
   url = "/about/"
   weight = 5
-[[menus.main]]
+[[languages.fr.menus.main]]
   name = "rechercher"
   url = "/search/"
   weight = 6
-[[menus.main]]
+[[languages.fr.menus.main]]
   name = "github"
   url = "https://github.com/mathisdesaulty"
   weight = 7
-[[menus.main]]
+[[languages.fr.menus.main]]
   name = "rss"
   url = "/index.xml"
+  weight = 8
+
+[[languages.en.menus.main]]
+  name = "posts"
+  url = "/en/posts/"
+  weight = 1
+[[languages.en.menus.main]]
+  name = "write-ups"
+  url = "/en/writeups/"
+  weight = 2
+[[languages.en.menus.main]]
+  name = "tags"
+  url = "/en/tags/"
+  weight = 4
+[[languages.en.menus.main]]
+  name = "about"
+  url = "/en/about/"
+  weight = 5
+[[languages.en.menus.main]]
+  name = "search"
+  url = "/en/search/"
+  weight = 6
+[[languages.en.menus.main]]
+  name = "github"
+  url = "https://github.com/mathisdesaulty"
+  weight = 7
+[[languages.en.menus.main]]
+  name = "rss"
+  url = "/en/index.xml"
   weight = 8

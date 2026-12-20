@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ with .Content }}<div class="content home-intro">{{ . }}</div>{{ end }}
+{{ $sections := partial "sections.html" . }}
+{{ $posts := where site.RegularPages "Section" "in" $sections }}
+{{ $n := site.Params.homePosts | default 15 }}
+{{ range first $n $posts }}
+  {{ partial "post-summary.html" . }}
+{{ else }}
+  <p class="empty">{{ i18n "noContent" }}</p>
+{{ end }}
+{{ if gt (len $posts) $n }}
+  <p class="more"><a href="{{ "archives/" | relLangURL }}">{{ i18n "morePosts" }}</a></p>
+{{ end }}
+{{ end }}

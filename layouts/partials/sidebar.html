@@ -1,0 +1,16 @@
+<header class="sidebar">
+  <a class="site-title" href="{{ site.Home.RelPermalink }}">
+    {{ partial "logo.html" . }}
+    <span>{{ site.Title }}<span class="cursor" aria-hidden="true">_</span></span>
+  </a>
+  <div class="stripes" aria-hidden="true"></div>
+  {{ with site.Params.description }}<p class="site-desc">{{ . }}</p>{{ end }}
+  {{ partial "lang-switch.html" . }}
+  <nav aria-label="Navigation">
+    <ul class="nav">
+      {{ range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+</header>

@@ -6,11 +6,11 @@
   <h2>{{ .Key }}</h2>
   <ul class="archive">
     {{ range .Pages }}
-    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time><a href="{{ .Params.externalLink | default .RelPermalink }}">{{ .Title }}</a>{{ with .Params.difficulty }}<span class="kind-plain">{{ . }}</span>{{ end }}</li>
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time><a href="{{ .Params.externalLink | default .RelPermalink }}">{{ .Title }}</a>{{ partial "lang-badge.html" . }}{{ with .Params.difficulty }}<span class="kind-plain">{{ . }}</span>{{ end }}</li>
     {{ end }}
   </ul>
 </section>
 {{ else }}
-<p class="empty">Rien ici pour le moment.</p>
+<p class="empty">{{ i18n "nothingHere" }}</p>
 {{ end }}
 {{ end }}

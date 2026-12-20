@@ -1,0 +1,18 @@
+{{- /* Sélecteur FR / EN.
+       Pointe vers la traduction de la page courante si elle existe,
+       sinon vers l'accueil de l'autre langue. */ -}}
+{{- $cur := . -}}
+{{- $names := dict "fr" "Français" "en" "English" -}}
+<p class="lang-switch" role="group" aria-label="{{ i18n "langSwitch" }}">
+  {{- range $i, $home := site.Home.AllTranslations }}
+  {{- $lang := $home.Language.Lang -}}
+  {{- $target := $home -}}
+  {{- range $cur.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end -}}
+  {{- if $i }}<span class="sep" aria-hidden="true">/</span>{{ end -}}
+  {{- if eq $lang site.Language.Lang }}
+  <span class="current" aria-current="true" title="{{ index $names $lang | default $lang }}">{{ upper $lang }}</span>
+  {{- else }}
+  <a href="{{ $target.RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}" title="{{ index $names $lang | default $lang }}">{{ upper $lang }}</a>
+  {{- end }}
+  {{- end }}
+</p>
