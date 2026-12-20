@@ -1,0 +1,6 @@
+{{- $sections := partial "sections.html" . -}}
+{{- $list := slice -}}
+{{- range where site.RegularPages "Section" "in" $sections -}}
+{{- $list = $list | append (dict "title" .Title "url" (.Params.externalLink | default .RelPermalink) "date" (.Date.Format "2006-01-02") "kind" .FirstSection.LinkTitle "summary" (.Summary | plainify) "content" (.Plain | truncate 4000) "tags" (.Params.tags | default slice) "platform" (.Params.platform | default "")) -}}
+{{- end -}}
+{{- $list | jsonify -}}
