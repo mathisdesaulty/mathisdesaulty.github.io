@@ -83,7 +83,7 @@ J'ai isolé la commande PowerShell exécutée, pour pouvoir l'analyser plus simp
 
 Même si on sait lire le PowerShell, il n'est pas simple de comprendre ce code.
 
-On repère notamment la variable `$rslf = 975;` qui est ensuite utilisée comme point de repère pour aller chercher du contenu dans le fichier lu (`$obbqvvv`) :
+On repère notamment la variable `$rslf = 975;` qui est ensuite utilisée comme point de repère pour aller chercher du contenu dans le fichier lu (visiblement`$obbqvvv`) :
 <!-- REVIEW (ERREUR) : le texte disait "$rslf = 995" alors que la capture et la réponse disent 975. -->
 
 ![alt text](images/image.png)
@@ -157,8 +157,7 @@ What DLL does FoxitUpdater.exe dynamically load from the 'plugins' directory?
 On doit alors extraire de l'archive `.pdf.zip` le contenu déposé par la commande : `FoxitUpdater.exe` et ses dépendances.
 <!-- REVIEW: l'extraction se fait depuis le .pdf.zip et pas "depuis le fichier lien". Et FoxitUpdater.exe ne "comprend" pas la charge utile (cf. Q7), il la charge. "comprenantla" (espace manquant), "FoxItUpdater" (casse). -->
 
-Pour cela, nous devons faire exactement ce que fait la commande malveillante, mais sans lancer le fichier `lnk`, pour ne pas nous infecter.
-<!-- REVIEW: "fais" -> "fait" ; "pour le moment nous pouvons n'allons pas simplement lancer" : phrase cassée. -->
+Pour cela, nous devons faire exactement ce que fait la commande malveillante, mais sans lancer le fichier `lnk`, pour ne pas nous infecter (pour le moment ;) ).
 
 On peut voir qu'à l'offset 975 se trouve bien le début de l'archive `tar` (son premier en-tête contient le nom du dossier trouvé plus tôt) :
 ![](images/pasted-image-20261207205842.png)
@@ -168,15 +167,13 @@ L'extraction de l'archive se fait de la manière suivante :
 ```bash
 xxd -p -s 975 -l 7726592 Tin_buồn_PGĐ_Công_ty.pdf.zip | xxd -r -p > aqdk.cp
 ```
-<!-- REVIEW (ERREUR technique) : l'option -l de xxd est une LONGUEUR, pas un offset de fin. "-l 7727566" lit 7727566 octets à partir de 975 (soit ~1000 octets de trop ; tar ignore ce qui dépasse, c'est pour ça que ça a marché). La bonne valeur est -l 7726592. Note : la capture juste au-dessus montre encore "-l 7727566", à refaire ou à laisser en précisant. -->
 
-* `xxd -p -s 975 -l 7726592 Tin_buồn_PGĐ_Công_ty.pdf.zip` ne garde qu'une partie du fichier : 7726592 octets à partir de l'offset 975, soit de l'octet 975 à l'octet 7727566 inclus (`975 + 7726592 - 1 = 7727566`), exactement comme la plage PowerShell `$startByte..(7726592+$startByte-1)`.
+* `xxd -p -s 975 -l 7726592 Tin_buồn_PGĐ_Công_ty.pdf.zip` ne garde qu'une partie du fichier : 7726592 octets à partir de l'offset 975, soit de l'octet 975 à l'octet 7727566 inclus (`975 + 7726592 - 1 = 7727566`), exactement comme dans la commande PowerShell.
 * `| xxd -r -p > aqdk.cp` :
 	* `|` envoie la sortie de la commande précédente à la suivante.
 	* `xxd -r -p > aqdk.cp` retransforme cette sortie hexadécimale en binaire et l'écrit dans l'archive `aqdk.cp` ; on utilise le même nom que dans la commande PowerShell.
-<!-- REVIEW: "(7726592-1) octets" était faux (c'est 7726592 octets, c'est l'offset de FIN qui a un -1). "commmande", "compréssée", "le commande" -> "la commande", "nous avons fais" -> "faits". -->
 
-Après extraction (`tar xf`), on a un dossier `plugins` et l'exécutable `FoxitUpdater.exe` :
+Après extraction, on a un dossier `plugins` et l'exécutable `FoxitUpdater.exe` :
 ![](images/pasted-image-20261207210031.png)
 <!-- REVIEW: c'est un tar, pas une "décompression" à proprement parler (tar xf sans z). Détail. -->
 
@@ -334,7 +331,6 @@ if (status != STATUS_OBJECT_NAME_NOT_FOUND) {
     }
 }
 ```
-<!-- REVIEW: la string est "\plugins\phc.xml" (cf. capture Q11), pas "phc.xml". Point intéressant à souligner dans le texte : phc.xml est exécuté DEPUIS SON PREMIER OCTET (phc_buffer est passé comme callback). Ça explique les 12 octets avant le "MZ" en Q13/14. -->
 
 ### Réponse
 ```
@@ -533,7 +529,7 @@ On met alors un _breakpoint_ juste avant l'appel de cette fonction et on continu
 
 ![alt text](images/domain.png)
 
-On a alors le nom de domaine à l'adresse `[edi+4]`, chargée dans `eax` par l'instruction `lea eax, [edi+4]` :
+On voit que le domaine est chargé pour être utiliser.
 
 ### Réponse
 ```
