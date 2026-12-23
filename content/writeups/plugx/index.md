@@ -50,8 +50,6 @@ Ici nous pouvons voir que ce raccourci exécute, via `cmd.exe /c`, une longue co
 
 ![](images/pasted-image-20261114160544.png)
 
-`-W h` est la forme abrégée de `-WindowStyle Hidden` : PowerShell accepte les noms de paramètres et les valeurs tronqués tant qu'ils ne sont pas ambigus.
-
 ### Réponse
 ```
 -W h
@@ -65,7 +63,7 @@ On repère assez rapidement le fichier compressé ; le caractère `?` est utilis
 
 ![](images/pasted-image-20261114160710.png)
 
-Le vrai nom du fichier est en vietnamien (`Tin_buồn_PGĐ_Công_ty`), avec des caractères accentués. Les `?` remplacent ces caractères pour que la recherche fonctionne quel que soit l'encodage de la ligne de commande (on le voit dans le `dir` de la question 1 : `buo╠B╠An`, le `ồ` est stocké comme un `o` suivi de deux diacritiques, d'où `buo??n`).
+Le vrai nom du fichier est en vietnamien (`Tin_buồn_PGĐ_Công_ty`), avec des caractères accentués. Les `?` remplacent ces caractères pour que la recherche fonctionne quel que soit l'encodage de la ligne de commande.
 
 ### Réponse
 ```
@@ -102,7 +100,7 @@ On en déduit que cette variable correspond à l'offset du début du payload mal
 How many bytes of data are extracted from the source file to create the stage-2 payload?
 ```
 
-Depuis l'information précédente, on sait à quel offset la charge malveillante commence ; on regarde simplement combien d'octets sont précisés dans la commande. La plage PowerShell `$startByte..(7726592+$startByte-1)` est inclusive : elle contient exactement 7726592 octets.
+Depuis l'information précédente, on sait à quel offset la charge malveillante commence ; on regarde simplement combien d'octets sont précisés dans la commande. La plage PowerShell `$startByte..(7726592+$startByte-1)` prend exactement 7726592 octets.
 
 ![](images/pasted-image-20261114162027.png)
 
@@ -132,7 +130,7 @@ On a également le nom de l'exécutable :
 
 ![](images/pasted-image-20261114162105.png)
 
-Il ne s'agit pas d'une imitation : c'est le **vrai** `FoxitUpdater.exe` de l'éditeur Foxit, signé numériquement. L'attaquant s'en sert pour charger une DLL malveillante placée à côté de lui (*DLL side-loading*, MITRE T1574.002) : c'est un processus de confiance qui exécute le code malveillant.
+Le malware utilise le vrai `FoxitUpdater.exe` de l'éditeur Foxit, signé numériquement. L'attaquant s'en sert pour charger une DLL malveillante placée à côté de lui (*DLL side-loading*, MITRE T1574.002). Ce qui le rends, dans un premier temps, tout à fait légitime. 
 
 ### Réponse
 
@@ -146,7 +144,7 @@ What DLL does FoxitUpdater.exe dynamically load from the 'plugins' directory?
 ```
 
 
-On doit alors extraire de l'archive `.pdf.zip` le contenu déposé par la commande : `FoxitUpdater.exe` et ses dépendances.
+On doit alors extraire de l'archive `.pdf.zip` le contenu déposé par la commande .
 
 Pour cela, nous devons faire exactement ce que fait la commande malveillante, mais sans lancer le fichier `lnk`, pour ne pas nous infecter (pour le moment ;) ).
 
@@ -167,7 +165,7 @@ xxd -p -s 975 -l 7726592 Tin_buồn_PGĐ_Công_ty.pdf.zip | xxd -r -p > aqdk.cp
 Après extraction, on a un dossier `plugins` et l'exécutable `FoxitUpdater.exe` :
 ![](images/pasted-image-20261207210031.png)
 
-Dans ce dossier se trouve notamment une bibliothèque :
+Dans ce dossier se trouve notamment une bibliothèque malveillant :
 ![](images/pasted-image-20261115111645.png)
 
 ### Réponse
