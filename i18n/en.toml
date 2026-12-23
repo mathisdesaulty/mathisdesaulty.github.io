@@ -18,3 +18,7 @@ searchIndexMissing = "Search index not found."
 searchResult = "result"
 searchResults = "results"
 searchNone = "No results. Try another keyword."
+
+projectsTitle = "github projects"
+projectsPrev = "Previous project"
+projectsNext = "Next project"

@@ -1,0 +1,30 @@
+{{- /* Carrousel des projets GitHub choisis à la main (data/projects.yaml) */ -}}
+{{ with hugo.Data.projects }}
+<section class="projects" aria-labelledby="projects-title">
+  <div class="projects-head">
+    <h2 id="projects-title" class="projects-title">{{ i18n "projectsTitle" }}</h2>
+    <div class="projects-ctrl">
+      <button type="button" class="projects-btn" data-dir="-1" aria-label="{{ i18n "projectsPrev" }}">&lt;</button>
+      <button type="button" class="projects-btn" data-dir="1" aria-label="{{ i18n "projectsNext" }}">&gt;</button>
+    </div>
+  </div>
+  <ul class="projects-track">
+    {{ range . }}
+    {{ $desc := .description }}
+    {{ if and (eq site.Language.Lang "en") .description_en }}{{ $desc = .description_en }}{{ end }}
+    <li class="project-card">
+      <a href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="project-name">{{ .name }}</span>
+        <span class="project-desc">{{ $desc }}</span>
+        <span class="project-foot">
+          {{ with .lang }}<span class="project-lang">{{ . }}</span>{{ end }}
+          <span class="project-go">github ↗</span>
+        </span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ $js := resources.Get "js/projects.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{ with .Content }}<div class="content home-intro">{{ . }}</div>{{ end }}
+{{ partial "projects.html" . }}
 {{ $sections := partial "sections.html" . }}
 {{ $posts := where site.RegularPages "Section" "in" $sections }}
 {{ $n := site.Params.homePosts | default 15 }}

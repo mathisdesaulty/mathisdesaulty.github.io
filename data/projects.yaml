@@ -1,0 +1,13 @@
+# Projets GitHub affichés dans le carrousel de l'accueil.
+# L'ordre ici = l'ordre d'affichage. Supprime / ajoute des entrées à la main.
+#   name        : titre affiché
+#   url         : lien direct vers le repo
+#   description : texte FR (obligatoire)
+#   description_en : texte EN (optionnel, sinon la version FR est utilisée)
+#   lang        : langage principal (optionnel, affiché en badge)
+
+- name: "Contribution iLEAPP"
+  url: "https://github.com/abrignoni/ILEAPP"
+  description: "iOS Logs, Events, And Plists Parser."
+  description_en: "iOS Logs, Events, And Plists Parser."
+  lang: "python"
