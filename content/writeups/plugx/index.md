@@ -21,7 +21,6 @@ Nous avons 2 fichiers :
 * Tin_buo??n_PG?_Co?ng_ty.lnk
 
 Après plusieurs essais, on se rend très vite compte que l'archive compressée ne donne rien. Mais nous voyons également ce fichier :
-<!-- REVIEW: "essaies" -> "essais" ; "le dossier compréssé" -> "l'archive compressée" (c'est un fichier, pas un dossier ; et pas d'accent sur "compressé"). -->
 
 ![](images/pasted-image-20261114155906.png)
 
@@ -77,21 +76,18 @@ Tin_buo??n_PG?_Co?ng_ty.pdf.zip
 The malicious payload is embedded within another file. At what byte offset does the extraction of this payload begin?
 ```
 J'ai isolé la commande PowerShell exécutée, pour pouvoir l'analyser plus simplement :
-<!-- REVIEW: c'est la commande PowerShell (passée à cmd), pas "la commande cmd". Sur la capture ci-dessous il y a un artefact de copier-coller : "OpenReAd($kbon$kbonww)" au lieu de "OpenReAd($kbonw)" ; à refaire si possible. -->
 
 ![](images/pasted-image-20261114161746.png)
 
 Même si on sait lire le PowerShell, il n'est pas simple de comprendre ce code.
 
-On repère notamment la variable `$rslf = 975;` qui est ensuite utilisée comme point de repère pour aller chercher du contenu dans le fichier lu (visiblement`$obbqvvv`) :
-<!-- REVIEW (ERREUR) : le texte disait "$rslf = 995" alors que la capture et la réponse disent 975. -->
+On repère notamment la variable `$rslf = 975;` qui est ensuite utilisée comme point de repère pour aller chercher du contenu dans le fichier lu (visiblement `$obbqvvv`) :
 
 ![alt text](images/image.png)
 
 On peut commencer à remplacer certains noms de variables pour s'y retrouver, ici `$rslf` devient `$startByte` :
 
 ![](images/pasted-image-20261114161914.png)
-<!-- REVIEW (image) : cette capture (renommage rslf -> startByte) existait dans images/ mais n'était pas utilisée. Or les captures suivantes montrent "$startByte" sans que le lecteur sache d'où ça vient. Je l'ai placée ici, et j'ai inversé l'ordre des deux phrases ("on repère $rslf" puis "on la renomme") pour coller aux images. Le "alt text" de image.png est aussi à remplir ou retirer. -->
 
 On en déduit que cette variable correspond à l'offset du début du payload malveillant :
 
@@ -109,7 +105,6 @@ How many bytes of data are extracted from the source file to create the stage-2 
 Depuis l'information précédente, on sait à quel offset la charge malveillante commence ; on regarde simplement combien d'octets sont précisés dans la commande. La plage PowerShell `$startByte..(7726592+$startByte-1)` est inclusive : elle contient exactement 7726592 octets.
 
 ![](images/pasted-image-20261114162027.png)
-<!-- REVIEW: petite précision sur la plage inclusive, utile pour la question 8 où le calcul est faux. -->
 
 ### Réponse
 ```
@@ -121,7 +116,6 @@ After the archive is extracted using the 'tar' command, which specific directory
 ```
 
 À la fin de cette commande, juste après l'utilisation de `tar` pour extraire l'archive, un exécutable est lancé depuis le dossier suivant :
-<!-- REVIEW: "depis" -> "depuis" ; tournure de phrase. -->
 
 ![](images/pasted-image-20261114162105.png)
 
@@ -137,10 +131,8 @@ To evade detection, the attacker uses a legitimate, digitally signed binary. Wha
 On a également le nom de l'exécutable :
 
 ![](images/pasted-image-20261114162105.png)
-<!-- REVIEW (image) : c'est exactement la même capture qu'en question 6. Tu peux la garder, ou faire deux crops (un sur le dossier, un sur le .exe). -->
 
 Il ne s'agit pas d'une imitation : c'est le **vrai** `FoxitUpdater.exe` de l'éditeur Foxit, signé numériquement. L'attaquant s'en sert pour charger une DLL malveillante placée à côté de lui (*DLL side-loading*, MITRE T1574.002) : c'est un processus de confiance qui exécute le code malveillant.
-<!-- REVIEW (ERREUR technique) : "il imite le nom d'un Updater" contredit la question ("legitimate, digitally signed binary"). Le binaire est légitime ; la charge malveillante est dans phc.dll (question 8). -->
 
 ### Réponse
 
@@ -155,7 +147,6 @@ What DLL does FoxitUpdater.exe dynamically load from the 'plugins' directory?
 
 
 On doit alors extraire de l'archive `.pdf.zip` le contenu déposé par la commande : `FoxitUpdater.exe` et ses dépendances.
-<!-- REVIEW: l'extraction se fait depuis le .pdf.zip et pas "depuis le fichier lien". Et FoxitUpdater.exe ne "comprend" pas la charge utile (cf. Q7), il la charge. "comprenantla" (espace manquant), "FoxItUpdater" (casse). -->
 
 Pour cela, nous devons faire exactement ce que fait la commande malveillante, mais sans lancer le fichier `lnk`, pour ne pas nous infecter (pour le moment ;) ).
 
@@ -175,7 +166,6 @@ xxd -p -s 975 -l 7726592 Tin_buồn_PGĐ_Công_ty.pdf.zip | xxd -r -p > aqdk.cp
 
 Après extraction, on a un dossier `plugins` et l'exécutable `FoxitUpdater.exe` :
 ![](images/pasted-image-20261207210031.png)
-<!-- REVIEW: c'est un tar, pas une "décompression" à proprement parler (tar xf sans z). Détail. -->
 
 Dans ce dossier se trouve notamment une bibliothèque :
 ![](images/pasted-image-20261115111645.png)
@@ -195,7 +185,6 @@ Nous pouvons alors commencer à comprendre comment fonctionne l'exécutable lanc
 ### Parenthèse sur les outils de décompilation
 Nous allons maintenant utiliser deux outils pour continuer : IDA et Binary Ninja, qui sont deux décompilateurs.
 Ils permettent de lire du code déjà compilé, comme un exécutable ou une bibliothèque (DLL). Ils sont souvent comparés, mais je trouve des points positifs aux deux, c'est pourquoi il m'arrive de travailler avec les deux en fonction de ce que je cherche.
-<!-- REVIEW: "deux décompilateur" -> "décompilateurs". IDA et Binja sont plutôt des désassembleurs avec un décompilateur intégré, à nuancer si tu veux être précis. -->
 
 Au-delà d'avoir des fonctionnalités différentes, le décompilateur n'est pas le même pour les deux ; voici leurs documentations pour aller plus loin :
 - Pour IDA : [_Hex-Rays Decompiler_](https://hex-rays.com/decompiler)
@@ -203,7 +192,6 @@ Au-delà d'avoir des fonctionnalités différentes, le décompilateur n'est pas 
 
 Pour les comparer, vous pouvez notamment utiliser [_dogbolt_](https://dogbolt.org/) ([code source](https://github.com/decompiler-explorer/decompiler-explorer)) :
 ![](images/pasted-image-20261207211003.png)
-<!-- REVIEW: "leur documentations" -> "leurs". Liens Markdown cassés : "Binja:[ _Binary" et "utiliser[ _dogbolt_]" (espace mal placé, le lien s'affiche avec un espace souligné). Le lien dogbolt pointait sur le repo GitHub, alors que la capture montre le site dogbolt.org. -->
 
 ### Ça décompile !
 
@@ -217,7 +205,6 @@ On peut alors regarder les références (xrefs) à cette chaîne de caractères 
 
 On voit ici que la bibliothèque est chargée avec `LoadLibraryW`, puis que l'adresse des fonctions suivantes est récupérée avec l'API Windows `GetProcAddress`, qui renvoie l'adresse d'une fonction exportée par la DLL à partir de son nom.
 ![](images/pasted-image-20261207213829.png)
-<!-- REVIEW: "GetProcAdress" -> "GetProcAddress" ; "la librairie est utilisé pour appeler les fonction suivante" -> "utilisée", "fonctions suivantes". "retourne la fonction se trouvant à l'endroit spécifié" était imprécis : on donne un NOM, on récupère une ADRESSE. LoadLibraryW est visible sur la capture mais n'était pas mentionné. -->
 
 La réponse est la première fonction utilisée (`CreateCheckLicense`, qui est ensuite appelée).
 ### Réponse
@@ -253,7 +240,6 @@ En utilisant Binary Ninja, dans les strings on peut voir la chaîne de caractèr
 
 Celle-ci est utilisée ici, comme paramètre d'une fonction que j'ai renommée `hash_resolver` (expliquée à la question suivante) :
 ![](images/pasted-image-20261207214927.png)
-<!-- REVIEW (compréhension) : "hash_resolver" apparaît sur la capture sans explication, c'est expliqué seulement en Q12. Un renvoi évite de perdre le lecteur. -->
 
 Le retour de cette fonction (un pointeur de fonction) est stocké dans `data_10021918`, puis appelé quelques lignes plus bas :
 ![](images/pasted-image-20261207215030.png)
@@ -343,15 +329,12 @@ What is the decryption key used for the Stage-3 payload? (hex)
 ```
 
 On pourrait essayer de lire le code, mais vu la taille des fonctions, n'y aurait-il pas une meilleure façon de faire ?
-<!-- REVIEW: "il n'y aurait-il pas" -> "n'y aurait-il pas" (double négation). -->
 
 En regardant `phc.xml`, on voit énormément d'octets `0xb5`. Puisque nous cherchons du code dans ce fichier, il est fort probable que ce soit une DLL ou un exécutable, et donc qu'il contienne beaucoup d'octets à `0x00` (padding, en-têtes...).
-<!-- REVIEW: "il y est potentiellement beaucoup d'octet" -> "il y ait ... d'octets". -->
 
 ![](images/pasted-image-20261117220300.png)
 
 Or, avec un XOR à clé d'un octet, `0x00 XOR K = K` : les zones de zéros du fichier d'origine apparaissent comme des suites de `K` dans le fichier chiffré. L'octet le plus fréquent (`0xb5`) est donc un bon candidat pour la clé, et comme `K XOR K = 0x00`, il suffit de XORer tout le fichier par `0xb5` pour vérifier.
-<!-- REVIEW (raisonnement) : "N XOR N donne forcément 0x00" est vrai mais c'est l'autre sens qui explique POURQUOI on voit des 0xb5 (0x00 ^ K = K). "tous le fichier" -> "tout le fichier". -->
 
 ```bash
 ❯ xxd -p -c 1 Plugx/IFIR-7R-I2R8/plugins/phc.xml | awk '{ printf "%02x", xor(strtonum("0x"$1), 0xb5) }' | xxd -r -p > Plugx/IFIR-7R-I2R8/plugins/phc.xml.xor
