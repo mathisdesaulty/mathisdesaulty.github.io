@@ -79,7 +79,7 @@ J'ai isolé la commande PowerShell exécutée, pour pouvoir l'analyser plus simp
 
 Même si on sait lire le PowerShell, il n'est pas simple de comprendre ce code.
 
-On repère notamment la variable `$rslf = 975;` qui est ensuite utilisée comme point de repère pour aller chercher du contenu dans le fichier lu (visiblement `$obbqvvv`) :
+On repère notamment la variable `$rslf = 975;` qui est ensuite utilisée comme point de repère pour aller chercher du contenu dans le fichier lu (appelé ici `$obbqvvv`) :
 
 ![alt text](images/image.png)
 
@@ -100,7 +100,7 @@ On en déduit que cette variable correspond à l'offset du début du payload mal
 How many bytes of data are extracted from the source file to create the stage-2 payload?
 ```
 
-Depuis l'information précédente, on sait à quel offset la charge malveillante commence ; on regarde simplement combien d'octets sont précisés dans la commande. La plage PowerShell `$startByte..(7726592+$startByte-1)` prend exactement 7726592 octets.
+Depuis l'information précédente, on sait à quel offset la charge malveillante commence, on regarde simplement combien d'octets sont précisés dans la commande. La plage PowerShell `$startByte..(7726592+$startByte-1)` prend exactement 7726592 octets.
 
 ![](images/pasted-image-20261114162027.png)
 
@@ -193,7 +193,7 @@ Pour les comparer, vous pouvez notamment utiliser [_dogbolt_](https://dogbolt.or
 
 ### Ça décompile !
 
-Nous avons de la chance : dans les strings de l'exécutable, nous trouvons la chaîne de caractères correspondant à la DLL trouvée plus tôt, déclarée ici :
+Nous avons de la chance : dans les strings, les chaînes de caractère lisible dans le dump hexadécimal de l'exécutable, nous trouvons la DLL trouvée plus tôt, déclarée ici :
 
 ![](images/pasted-image-20261115113900.png)
 
@@ -221,6 +221,8 @@ On trouve directement dans la fonction `CreateCheckLicense` cette partie de code
 
 En faisant un peu de recherche :
 ![](images/pasted-image-20261207213929.png)
+
+Les techniques, tactiques et procédures (TTP) du Mitre ATT&CK permettent d'avoir un langage commun pour décrire, détecter et contrer les comportements des attaquants. L'utilisation de TTP similaires entre 2 compromissions peuvent être l'un des premiers éléments pour les attribuer à un groupe d'attaquants connu (APT,etc.).
 
 ### Réponse
 ```
@@ -256,7 +258,7 @@ What is the address of the API hash resolver function?
 Un résolveur d'API par hash parcourt les exports des DLL chargées, hache chaque nom de fonction et le compare à une constante, pour ne jamais faire apparaître le nom de l'API en clair. On le reconnaît à ses paramètres (des constantes de 32 bits) et au fait qu'il est appelé de nombreuses fois.
 
 La fonction `0x1000133c` correspond à ce profil :
-- elle parcourt le PEB (`Ldr->InMemoryOrderModuleList`) pour énumérer les DLL chargées 
+- elle énumére les DLL chargées 
 - elle hache le nom de chaque DLL (ROL 6, addition et majuscules) et le compare au premier hash
 - elle parcourt la table d'exports de la DLL trouvée et compare le hash de chaque nom au second hash
 - elle renvoie l'adresse de la fonction correspondante
@@ -272,54 +274,29 @@ En réimplémentant l'algorithme, on retrouve les API résolues dans le code dé
 | `0x578b6d49` | `0x54346190` | `kernel32.dll!Sleep` |
 
 
-Maintenant que l'on a compris comment fonctionne le résolveur, on peut mieux comprendre le code :
+### Exemple pour la question 11 
 
-```c
-// toutes les API sont résolues par hash via hash_resolver (0x1000133c)
+Est passé en paramètre le hash de la fonction, `0x972fbca7`. 
 
-status = NtCreateFile(&hFile, FILE_GENERIC_READ, "plugins\\phc.xml", FILE_OPEN);
+Si nous faisons ce script de hachage sur la fonction `NtCreateFile` de `ntdll.dll`: 
 
-if (status != STATUS_OBJECT_NAME_NOT_FOUND) {
+| Caractère (en majuscule) | ROL(hash, 6) | + ASCII | Nouveau hash |
+|---|---|---|---|
+| `N` | `0x00000000` | `0x4e` | `0x0000004e` |
+| `T` | `0x00001380` | `0x54` | `0x000013d4` |
+| `C` | `0x0004f500` | `0x43` | `0x0004f543` |
+| `R` | `0x013d50c0` | `0x52` | `0x013d5112` |
+| ... | ... | ... | ... |
+| `L` | `0x8a5cbea5` | `0x4c` | `0x8a5cbef1` |
+| `E` | `0x972fbc62` | `0x45` | **`0x972fbca7`** |
 
-    // 1. Lire phc.xml en mémoire
-    phc_size   = NtQueryInformationFile(hFile, FileStandardInformation).EndOfFile;
-    phc_buffer = VirtualAlloc(NULL, phc_size, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
-    status     = NtReadFile(hFile, phc_buffer, phc_size);
-
-    if (status == STATUS_SUCCESS && phc_size >= 1000) {
-
-        // 2. Rendre le buffer exécutable
-        NtProtectVirtualMemory(processus_courant, phc_buffer, phc_size,
-                               PAGE_EXECUTE_READWRITE);
-
-        // 3. Enregistrer le shellcode comme callback d'un événement
-        hEvent = CreateEventW(NULL, FALSE, FALSE, NULL);
-
-        if (hEvent != NULL) {
-            RtlRegisterWait(&hWait, hEvent, phc_buffer, NULL,
-                            INFINITE, WT_EXECUTEONLYONCE);
-            Sleep(500);
-
-            // 4. Déclencher l'exécution du shellcode
-            if (SetEvent(hEvent)) {
-                Sleep(800);
-
-                // 5. Nettoyer et garder le processus en vie
-                if (hWait != NULL)
-                    RtlDeregisterWait(hWait);
-
-                while (true)
-                    Sleep(1000);
-            }
-        }
-    }
-}
-```
+On tombe bien sur la fonction utilisé avec, en paramètre, `phc.xml`.
 
 ### Réponse
 ```
 0x1000133c
 ```
+
 ## 13 et 14
 ```
 Which bitwise operation is used to decrypt the Stage-3 payload?
@@ -332,7 +309,7 @@ En regardant `phc.xml`, on voit énormément d'octets `0xb5`. Puisque nous cherc
 
 ![](images/pasted-image-20261117220300.png)
 
-Or, avec un XOR à clé d'un octet, `0x00 XOR K = K` : les zones de zéros du fichier d'origine apparaissent comme des suites de `K` dans le fichier chiffré. L'octet le plus fréquent (`0xb5`) est donc un bon candidat pour la clé, et comme `K XOR K = 0x00`, il suffit de XORer tout le fichier par `0xb5` pour vérifier.
+Avec un XOR à clé d'un octet, `0x00 ^ K = K`. L'octet le plus fréquent (`0xb5`) est donc un bon candidat pour la clé, et comme `K ^ K = 0x00`, il suffit de XORer tout le fichier par `0xb5` pour vérifier.
 
 ```bash
 ❯ xxd -p -c 1 Plugx/IFIR-7R-I2R8/plugins/phc.xml | awk '{ printf "%02x", xor(strtonum("0x"$1), 0xb5) }' | xxd -r -p > Plugx/IFIR-7R-I2R8/plugins/phc.xml.xor
@@ -341,7 +318,7 @@ Or, avec un XOR à clé d'un octet, `0x00 XOR K = K` : les zones de zéros du fi
 On peut voir que le *magic number* (la signature de début de fichier) d'un PE (*Portable Executable*), `MZ`, se trouve un peu plus loin dans le fichier :
 ![](images/pasted-image-20261117220403.png)
 
-Les 12 premiers octets (`0xc` en hexadécimal) sont un petit stub de shellcode : comme vu à la question 12, le loader exécute `phc.xml` depuis son premier octet, et ce stub sert à lancer la DLL qui suit (chargement réflectif, en mémoire). Pour analyser la DLL seule, on peut les retirer :
+Les 12 premiers octets (`0xc` en hexadécimal) sont un petit shellcode : comme vu à la question 12, le loader exécute `phc.xml` depuis son premier octet, et ce code sert à lancer la DLL qui suit. Pour analyser la DLL seule, on peut les retirer :
 
 ```bash
 tail -c +$((0xc + 1)) Plugx/IFIR-7R-I2R8/plugins/phc.xml.xor > Plugx/IFIR-7R-I2R8/plugins/phc.xml.xor.dll
@@ -368,7 +345,7 @@ En observant une des fonctions appelées dans le `DllMain`, on tombe sur ce genr
 
 ![](images/pasted-image-20261208181633.png)
 
-On peut voir que le code construit des chaînes de caractères qui, une fois désobfusquées, sont des noms d'API (ici en commentaire). Chaque caractère (sauf le premier) est XORé avec une clé qui dépend de sa position : `((i - 90) ^ 0xA6)`. On peut les déchiffrer avec le code suivant :
+On peut voir que le code construit des chaînes de caractères (en verte) qui, une fois désobfusquées, sont des noms d'API (ici en commentaire `//`). Chaque caractère (sauf le premier) est XORé avec une clé qui dépend de sa position : `((i - 90) ^ 0xA6)`. On peut les déchiffrer avec le code suivant :
 
 ```python
 def decode(raw: bytes, add: int, xor_key: int) -> str:
@@ -384,7 +361,7 @@ Ces noms de fonctions sont tous passés en paramètre de la même fonction, que 
 ![](images/pasted-image-20261208181830.png)
 
 On peut voir ici que cette fonction parcourt les modules chargés et appelle `GetProcAddress` sur chacun jusqu'à trouver la fonction demandée.
-Cette fonction « récupère l'adresse d'une fonction exportée » ([documentation Windows](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress)) dans une bibliothèque spécifiée, et permet donc de résoudre dynamiquement les fonctions des bibliothèques.
+`GetProcAddress` « récupère l'adresse d'une fonction exportée » ([documentation Windows](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress)) dans une bibliothèque spécifiée, et permet donc de résoudre dynamiquement les fonctions des bibliothèques.
 
 ### Réponse
 ```
@@ -411,7 +388,7 @@ Il existe des techniques pour analyser en se protégeant, voici quelques conseil
 - Démarrer cette VM avec un hyperviseur **à jour** (QEMU, VMware, VirtualBox...)
 	- S'il ne l'est pas, des vulnérabilités peuvent être exploitées pour s'échapper de la VM et contaminer le système hôte
 	- Utiliser un OS hôte différent de celui de la VM (par exemple un hôte Linux pour une VM Windows) limite aussi l'impact d'un malware qui s'échapperait
-- Ne pas connecter la machine à Internet
+- Ne pas connecter la machine à Internet ou à votre réseau local
 	- Il est tout de même possible d'analyser les requêtes envoyées en simulant un réseau avec des outils comme [FakeNet](https://github.com/mandiant/flare-fakenet-ng)
 
 Tout cela n'est pas sans contrepartie : les développeurs derrière ces malwares utilisent des méthodes dites d'anti-VM et analysent votre machine pour détecter si elle est virtuelle.
@@ -433,10 +410,11 @@ On utilise ici l'outil [x64dbg](https://x64dbg.com/), qui existe pour les archit
 C'est un débogueur assez simple à prendre en main, nous allons le détailler petit à petit.
 
 La DLL que nous analysons (déchiffrée depuis `phc.xml`) n'est jamais écrite sur le disque : elle est chargée directement en mémoire par le shellcode, à une adresse qu'on ne connaît pas à l'avance. Il faut donc d'abord la retrouver en mémoire.
-Dans IDA, on voit que son `DllMain` appelle `DisableThreadLibraryCalls` tout au début :
+
+    Dans IDA, on voit que son `DllMain` appelle `DisableThreadLibraryCalls` tout au début :
 ![](images/pasted-image-20261208190727.png)
 
-On peut alors, sur x32dbg (car c'est une DLL 32 bits), mettre un point d'arrêt sur `kernel32.DisableThreadLibraryCalls`.
+On peut alors, sur x32dbg (car c'est une DLL 32 bits), mettre un point d'arrêt sur `kernel32.DisableThreadLibraryCalls` pour s'arrêter au début de ce code.
 
 ![](images/pasted-image-20261208193009.png)
 
@@ -490,7 +468,7 @@ Which Windows API does the malware use to establish a connection to the C2 serve
 En déchiffrant les différentes chaînes de caractères, on retrouve petit à petit toutes les API utilisées :
 ![](images/pasted-image-20261207114030.png)
 
-Et notamment :
+Et notamment `WinHTTPConnect`:
 ![](images/pasted-image-20261207124855.png)
 `WinHttpConnect` indique le serveur cible (nom de domaine) et le port de la session HTTP ; la requête elle-même est ensuite envoyée avec `WinHttpOpenRequest` / `WinHttpSendRequest`.
 
