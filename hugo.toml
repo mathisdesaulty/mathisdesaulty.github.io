@@ -32,7 +32,7 @@ theme = "nullbyte"
   languageName = "Français"
   weight = 1
   [languages.fr.params]
-    description = "Forensic | Analyses de malwares | Reverse engineering | Cryptographie"
+    description = "Forensic | Analyses de malware | Reverse engineering | Cryptographie"
 
 [languages.en]
   languageCode = "en-us"
