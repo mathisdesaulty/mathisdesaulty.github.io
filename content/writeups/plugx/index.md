@@ -1,7 +1,7 @@
 ---
 title: "Analyse statique et dynamique d'un malware : Malops - PlugX"
 date: 2026-12-23
-draft: true
+draft: false
 tags: ["Malops", "Malware Analysis"]
 categories: ["medium"]
 summary: "Analyse statique et dynamique d'un malware en 3 stages - Write-Up d'un challenge réaliste sur la plateforme Malops. Challenge écrit par : Leonard Gudovich"
@@ -41,7 +41,7 @@ lnk
 Which PowerShell flag is used by the attacker to ensure the console window remains hidden from the user during execution?
 ```
 
-Ici nous allons utiliser l'outil `LECmd.exe` de la suite [Eric Zimmerman's Tools](https://ericzimmerman.github.io/), tous disponible sur Windows.
+Ici nous allons utiliser l'outil `LECmd.exe` de la suite [Eric Zimmerman's Tools](https://ericzimmerman.github.io/), tous disponibles sur Windows.
 Il permet d'avoir plus d'informations sur les fichiers `lnk`, notamment dans notre cas pour avoir la commande précise exécutée.
 
 ![](images/pasted-image-20261207203524.png)
@@ -81,7 +81,7 @@ Même si on sait lire le PowerShell, il n'est pas simple de comprendre ce code.
 
 On repère notamment la variable `$rslf = 975;` qui est ensuite utilisée comme point de repère pour aller chercher du contenu dans le fichier lu (appelé ici `$obbqvvv`) :
 
-![alt text](images/image.png)
+![](images/image.png)
 
 On peut commencer à remplacer certains noms de variables pour s'y retrouver, ici `$rslf` devient `$startByte` :
 
@@ -130,7 +130,7 @@ On a également le nom de l'exécutable :
 
 ![](images/pasted-image-20261114162105.png)
 
-Le malware utilise le vrai `FoxitUpdater.exe` de l'éditeur Foxit, signé numériquement. L'attaquant s'en sert pour charger une DLL malveillante placée à côté de lui (*DLL side-loading*, MITRE T1574.002). Ce qui le rends, dans un premier temps, tout à fait légitime. 
+Le malware utilise le vrai `FoxitUpdater.exe` de l'éditeur Foxit, signé numériquement. L'attaquant s'en sert pour charger une DLL malveillante placée à côté de lui (*DLL side-loading*, MITRE T1574.001). Ce qui le rend, dans un premier temps, tout à fait légitime. 
 
 ### Réponse
 
@@ -144,7 +144,7 @@ What DLL does FoxitUpdater.exe dynamically load from the 'plugins' directory?
 ```
 
 
-On doit alors extraire de l'archive `.pdf.zip` le contenu déposé par la commande .
+On doit alors extraire de l'archive `.pdf.zip` le contenu déposé par la commande.
 
 Pour cela, nous devons faire exactement ce que fait la commande malveillante, mais sans lancer le fichier `lnk`, pour ne pas nous infecter (pour le moment ;) ).
 
@@ -165,7 +165,7 @@ xxd -p -s 975 -l 7726592 Tin_buồn_PGĐ_Công_ty.pdf.zip | xxd -r -p > aqdk.cp
 Après extraction, on a un dossier `plugins` et l'exécutable `FoxitUpdater.exe` :
 ![](images/pasted-image-20261207210031.png)
 
-Dans ce dossier se trouve notamment une bibliothèque malveillant :
+Dans ce dossier se trouve notamment une bibliothèque malveillante :
 ![](images/pasted-image-20261115111645.png)
 
 ### Réponse
@@ -181,7 +181,7 @@ Which exported function from phc.dll is used by the malware during execution?
 
 Nous pouvons alors commencer à comprendre comment fonctionne l'exécutable lancé par le lien, en faisant du reverse !
 ### Parenthèse sur les outils de décompilation
-Nous allons maintenant utiliser deux outils pour continuer : IDA et Binary Ninja, qui sont deux décompilateurs.
+Nous allons maintenant utiliser deux outils pour continuer : IDA et Binary Ninja, qui sont deux désassembleurs.
 Ils permettent de lire du code déjà compilé, comme un exécutable ou une bibliothèque (DLL). Ils sont souvent comparés, mais je trouve des points positifs aux deux, c'est pourquoi il m'arrive de travailler avec les deux en fonction de ce que je cherche.
 
 Au-delà d'avoir des fonctionnalités différentes, le décompilateur n'est pas le même pour les deux ; voici leurs documentations pour aller plus loin :
@@ -193,7 +193,7 @@ Pour les comparer, vous pouvez notamment utiliser [_dogbolt_](https://dogbolt.or
 
 ### Ça décompile !
 
-Nous avons de la chance : dans les strings, les chaînes de caractère lisible dans le dump hexadécimal de l'exécutable, nous trouvons la DLL trouvée plus tôt, déclarée ici :
+Nous avons de la chance : dans les strings, les chaînes de caractères lisibles dans le dump hexadécimal de l'exécutable, nous trouvons la DLL trouvée plus tôt, déclarée ici :
 
 ![](images/pasted-image-20261115113900.png)
 
@@ -222,7 +222,7 @@ On trouve directement dans la fonction `CreateCheckLicense` cette partie de code
 En faisant un peu de recherche :
 ![](images/pasted-image-20261207213929.png)
 
-Les techniques, tactiques et procédures (TTP) du Mitre ATT&CK permettent d'avoir un langage commun pour décrire, détecter et contrer les comportements des attaquants. L'utilisation de TTP similaires entre 2 compromissions peuvent être l'un des premiers éléments pour les attribuer à un groupe d'attaquants connu (APT,etc.).
+Les techniques, tactiques et procédures (TTP) du Mitre ATT&CK permettent d'avoir un langage commun pour décrire, détecter et contrer les comportements des attaquants. L'utilisation de TTP similaires entre 2 compromissions peut être l'un des premiers éléments pour les attribuer à un groupe d'attaquants connu (APT, etc.).
 
 ### Réponse
 ```
@@ -258,7 +258,7 @@ What is the address of the API hash resolver function?
 Un résolveur d'API par hash parcourt les exports des DLL chargées, hache chaque nom de fonction et le compare à une constante, pour ne jamais faire apparaître le nom de l'API en clair. On le reconnaît à ses paramètres (des constantes de 32 bits) et au fait qu'il est appelé de nombreuses fois.
 
 La fonction `0x1000133c` correspond à ce profil :
-- elle énumére les DLL chargées 
+- elle énumère les DLL chargées 
 - elle hache le nom de chaque DLL (ROL 6, addition et majuscules) et le compare au premier hash
 - elle parcourt la table d'exports de la DLL trouvée et compare le hash de chaque nom au second hash
 - elle renvoie l'adresse de la fonction correspondante
@@ -290,7 +290,7 @@ Si nous faisons ce script de hachage sur la fonction `NtCreateFile` de `ntdll.dl
 | `L` | `0x8a5cbea5` | `0x4c` | `0x8a5cbef1` |
 | `E` | `0x972fbc62` | `0x45` | **`0x972fbca7`** |
 
-On tombe bien sur la fonction utilisé avec, en paramètre, `phc.xml`.
+On tombe bien sur la fonction utilisée avec, en paramètre, `phc.xml`.
 
 ### Réponse
 ```
@@ -318,7 +318,7 @@ Avec un XOR à clé d'un octet, `0x00 ^ K = K`. L'octet le plus fréquent (`0xb5
 On peut voir que le *magic number* (la signature de début de fichier) d'un PE (*Portable Executable*), `MZ`, se trouve un peu plus loin dans le fichier :
 ![](images/pasted-image-20261117220403.png)
 
-Les 12 premiers octets (`0xc` en hexadécimal) sont un petit shellcode : comme vu à la question 12, le loader exécute `phc.xml` depuis son premier octet, et ce code sert à lancer la DLL qui suit. Pour analyser la DLL seule, on peut les retirer :
+Les 12 premiers octets (`0xc` en hexadécimal) sont un petit shellcode. Le loader exécute `phc.xml` depuis son premier octet, et ce code sert à lancer la DLL qui suit. Pour analyser la DLL seule, on peut les retirer :
 
 ```bash
 tail -c +$((0xc + 1)) Plugx/IFIR-7R-I2R8/plugins/phc.xml.xor > Plugx/IFIR-7R-I2R8/plugins/phc.xml.xor.dll
@@ -345,7 +345,7 @@ En observant une des fonctions appelées dans le `DllMain`, on tombe sur ce genr
 
 ![](images/pasted-image-20261208181633.png)
 
-On peut voir que le code construit des chaînes de caractères (en verte) qui, une fois désobfusquées, sont des noms d'API (ici en commentaire `//`). Chaque caractère (sauf le premier) est XORé avec une clé qui dépend de sa position : `((i - 90) ^ 0xA6)`. On peut les déchiffrer avec le code suivant :
+On peut voir que le code construit des chaînes de caractères (en vert) qui, une fois désobfusquées, sont des noms d'API (ici en commentaire `//`). Chaque caractère (sauf le premier) est XORé avec une clé qui dépend de sa position : `((i - 90) ^ 0xA6)`. On peut les déchiffrer avec le code suivant :
 
 ```python
 def decode(raw: bytes, add: int, xor_key: int) -> str:
@@ -391,18 +391,18 @@ Il existe des techniques pour analyser en se protégeant, voici quelques conseil
 - Ne pas connecter la machine à Internet ou à votre réseau local
 	- Il est tout de même possible d'analyser les requêtes envoyées en simulant un réseau avec des outils comme [FakeNet](https://github.com/mandiant/flare-fakenet-ng)
 
-Tout cela n'est pas sans contrepartie : les développeurs derrière ces malwares utilisent des méthodes dites d'anti-VM et analysent votre machine pour détecter si elle est virtuelle.
+Tout cela n'est pas sans contrepartie : les développeurs derrière ces malwares utilisent des méthodes d'anti-analyse et analysent votre machine pour détecter un environnement simulé.
 Pour vérifier et améliorer la discrétion de votre VM, vous pouvez utiliser des outils comme :
-- Détecteurs de VM (pour tester votre VM) :
-	- [Pafish](https://github.com/a0rtega/pafish) : donne rapidement une conclusion sur la détection d'une VM
-	- [al-khaser](https://github.com/ayoubfaouzi/al-khaser) : toujours maintenu et plus poussé
+- Détecteurs de VM, qui utilisent les méthodes d'anti-analyse :
+	- [Pafish](https://github.com/a0rtega/pafish) : analyse rapide pour détecter une VM
+	- [al-khaser](https://github.com/ayoubfaouzi/al-khaser) : toujours maintenu et plus poussé que Pafish
 - Modification du binaire de votre hyperviseur :
 	- [VMHide par Eric Parker](https://github.com/atericparker/VMHide) pour QEMU
 	- ...
 - Utiliser une machine faite pour ça !
 
 Dans mon cas, j'utilise un QEMU à jour, modifié avec VMHide.
-Si j'analyse un malware récent, j'utilise une VM dans un réseau isolé prévu pour cela, ou une machine physique totalement isolée.
+Si j'analyse un malware récent, j'utilise une VM dans un réseau isolé, ou une machine physique totalement isolée.
 
 ### Reprenons
 
@@ -411,18 +411,19 @@ C'est un débogueur assez simple à prendre en main, nous allons le détailler p
 
 La DLL que nous analysons (déchiffrée depuis `phc.xml`) n'est jamais écrite sur le disque : elle est chargée directement en mémoire par le shellcode, à une adresse qu'on ne connaît pas à l'avance. Il faut donc d'abord la retrouver en mémoire.
 
-    Dans IDA, on voit que son `DllMain` appelle `DisableThreadLibraryCalls` tout au début :
+Dans IDA, on voit que sa fonction `DllMain` commence en appelant `DisableThreadLibraryCalls` :
+
 ![](images/pasted-image-20261208190727.png)
 
 On peut alors, sur x32dbg (car c'est une DLL 32 bits), mettre un point d'arrêt sur `kernel32.DisableThreadLibraryCalls` pour s'arrêter au début de ce code.
 
 ![](images/pasted-image-20261208193009.png)
 
-En regardant la pile d'appels (ci-dessus), on tombe rapidement sur une adresse qui n'appartient à aucun module (pas de fichier sur disque derrière) ; en cliquant dessus, on arrive dans le code désassemblé de la DLL du stage 3, déjà déchiffrée en mémoire.
+En regardant la pile d'appels (ci-dessus), on tombe rapidement sur une adresse qui n'appartient à aucun module (pas de fichier sur disque derrière). À cette adresse, on arrive dans le code désassemblé de la DLL du stage 3, déjà déchiffrée en mémoire.
 
 ![](images/pasted-image-20261208192949.png)
 
-En remontant tout en haut de la région mémoire, on obtient l'adresse de base de notre bibliothèque (`0x033D0000`).
+En remontant tout en haut de la région mémoire, on obtient l'adresse de base de notre bibliothèque (`0x033D0000`) :
 ![](images/pasted-image-20261208193100.png)
 Cela sert à une chose : dans Binary Ninja ou IDA, nous pouvons _rebase_ le binaire, c'est-à-dire modifier son adresse de base pour qu'elle corresponde à celle en mémoire.
 
@@ -435,6 +436,7 @@ On peut voir que l'appel à la fonction `DisableThreadLibraryCalls` se trouve au
 ![](images/pasted-image-20261208193519.png)
 
 On a les mêmes instructions aux mêmes adresses entre Binary Ninja et x32dbg, ce qui nous permettra de mettre des points d'arrêt aux endroits critiques.
+
 Pour cette question, aucune API du Registre Windows (`RegOpenKeyExW`, `RegSetValueExW`...) n'apparaît en clair : il faut donc rechercher dans les longues chaînes de caractères chiffrées et voir comment elles sont utilisées.
 Comme ici :
 ![](images/pasted-image-20261208195445.png)
@@ -448,7 +450,7 @@ En mettant un breakpoint à cette adresse (commande x32dbg) :
 bp 033f2058
 ```
 
-On trouve rapidement les chaînes de caractères qui nous intéressent :
+On peut relancer le code et retrouver rapidement les chaînes de caractères qui nous intéressent :
 
 ![](images/pasted-image-20261208195708.png)
 
@@ -468,7 +470,7 @@ Which Windows API does the malware use to establish a connection to the C2 serve
 En déchiffrant les différentes chaînes de caractères, on retrouve petit à petit toutes les API utilisées :
 ![](images/pasted-image-20261207114030.png)
 
-Et notamment `WinHTTPConnect`:
+Et notamment `WinHttpConnect`:
 ![](images/pasted-image-20261207124855.png)
 `WinHttpConnect` indique le serveur cible (nom de domaine) et le port de la session HTTP ; la requête elle-même est ensuite envoyée avec `WinHttpOpenRequest` / `WinHttpSendRequest`.
 
@@ -483,14 +485,20 @@ What is the C2 server used by the malware?
 
 L'argument de `WinHttpConnect` (le nom du serveur) n'est pas présent en clair dans le binaire : il est reconstruit à l'exécution. On peut donc le retrouver avec l'analyse dynamique.
 
-On met alors un _breakpoint_ juste avant l'appel de cette fonction et on continue l'exécution :
+On met alors un _breakpoint_ (ligne en noir) juste avant l'appel de cette fonction et on continue l'exécution :
 
 
-![alt text](images/domain.png)
+![](images/domain.png)
 
-On voit que le domaine est chargé pour être utiliser.
+On voit que le domaine (encadré en rouge) est chargé pour être utilisé.
 
 ### Réponse
 ```
-autodealersflorida.com
+autodealersflorida[.]com
 ```
+
+## Conclusion
+
+Ce sample, comme le nom du challenge l'indique, appartient à la famille PlugX, un RAT (Remote Access Trojan) connu depuis 2008 et souvent associé à des APT chinois. On y retrouve ses principales composantes : un exécutable légitime et signé, une DLL malveillante chargée par side-loading, puis un payload chiffré exécuté en mémoire. Ce type de malware ouvre généralement une backdoor et collecte des données pour les envoyer à un C2.
+
+Merci d'avoir suivi ce write-up, qui vous a (j'espère) appris quelques fondamentaux de l'analyse de malware. =)
