@@ -11,3 +11,10 @@
   description: "iOS Logs, Events, And Plists Parser."
   description_en: "iOS Logs, Events, And Plists Parser."
   lang: "python"
+
+
+- name: "audit2timesketch"
+  url: "https://github.com/mathisdesaulty/audit2timesketch"
+  description: "Petit outil pour passer d'un fichier de log auditd à un CSV importable dans TimeSketch."
+  description_en: "A small tool for converting an auditd log file into a CSV file that can be imported into TimeSketch"
+  lang: "python"
