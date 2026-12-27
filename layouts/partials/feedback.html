@@ -1,0 +1,39 @@
+{{- /* Formulaire de feedback en fin d'article : envoie un mail via Web3Forms.
+       La clé d'accès se règle dans hugo.toml : [params.feedback] accessKey = "..." */ -}}
+{{- with site.Params.feedback.accessKey -}}
+<section class="feedback" aria-labelledby="feedback-title">
+  <h2 id="feedback-title">{{ i18n "feedbackTitle" }}</h2>
+  <p class="feedback-intro">{{ i18n "feedbackIntro" }}</p>
+  <form class="feedback-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{{ . }}">
+    <input type="hidden" name="subject" value="[Feedback] {{ $.Title }}">
+    <input type="hidden" name="from_name" value="{{ site.Title }}">
+    <input type="hidden" name="page" value="{{ $.Permalink }}">
+    <input type="hidden" name="lang" value="{{ $.Language.Lang }}">
+    {{- /* Pot de miel anti-spam : invisible pour les humains */}}
+    <input type="checkbox" name="botcheck" class="feedback-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="feedback-row">
+      <label>
+        <span>{{ i18n "feedbackName" }}</span>
+        <input type="text" name="name" maxlength="100" autocomplete="name">
+      </label>
+      <label>
+        <span>{{ i18n "feedbackEmail" }}</span>
+        <input type="email" name="email" maxlength="200" autocomplete="email">
+      </label>
+    </div>
+    <label>
+      <span>{{ i18n "feedbackMessage" }} *</span>
+      <textarea name="message" rows="5" maxlength="5000" required></textarea>
+    </label>
+    <div class="feedback-actions">
+      <button type="submit" data-sending="{{ i18n "feedbackSending" }}">{{ i18n "feedbackSend" }}</button>
+      <p class="feedback-status" role="status" aria-live="polite"
+         data-ok="{{ i18n "feedbackOk" }}" data-error="{{ i18n "feedbackError" }}"></p>
+    </div>
+  </form>
+</section>
+{{- $js := resources.Get "js/feedback.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end -}}

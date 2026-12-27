@@ -1,0 +1,57 @@
+/* ---------- Feedback en fin d'article ---------- */
+.feedback {
+  margin-top: 2.5rem;
+  padding: 1.2rem 1.3rem 1.4rem;
+  background: var(--paper-deep);
+  border: 2px solid var(--navy);
+  box-shadow: var(--shadow);
+}
+.feedback h2 {
+  font-family: var(--pixel);
+  font-size: 0.95rem;
+  color: var(--navy);
+  margin: 0 0 0.4rem;
+}
+.feedback-intro { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
+
+.feedback-form { display: flex; flex-direction: column; gap: 0.8rem; }
+.feedback-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.feedback-form label { display: flex; flex-direction: column; gap: 0.25rem; }
+.feedback-form label span { font-family: var(--pixel); font-size: 0.62rem; color: var(--navy); }
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit; font-family: var(--mono); font-size: 0.88rem;
+  color: var(--ink);
+  background: #fbf8f0;
+  border: 2px solid var(--navy);
+  padding: 0.45rem 0.6rem;
+}
+.feedback-form textarea { resize: vertical; min-height: 6rem; }
+.feedback-form input:focus,
+.feedback-form textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--sun); }
+
+.feedback-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.feedback-form button {
+  font-family: var(--pixel);
+  font-size: 0.72rem;
+  padding: 0.45rem 0.9rem;
+  color: var(--paper);
+  background: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--sun);
+  cursor: pointer;
+}
+.feedback-form button:hover { background: var(--sun); border-color: var(--sun); box-shadow: 3px 3px 0 var(--navy); }
+.feedback-form button:disabled { opacity: 0.6; cursor: wait; }
+
+.feedback-status { margin: 0; font-size: 0.85rem; }
+.feedback-status.is-ok { color: var(--hl-string); }
+.feedback-status.is-error { color: var(--hl-builtin); }
+
+/* Champ anti-spam caché */
+.feedback-hp { position: absolute; left: -9999px; }
+
+@media (max-width: 52rem) { .feedback-row { grid-template-columns: 1fr; } }
+@media print { .feedback { display: none; } }

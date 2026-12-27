@@ -25,6 +25,7 @@
   </ul>
   {{ end }}
   {{ if $isPost }}
+  {{ partial "feedback.html" . }}
   <nav class="post-nav" aria-label="{{ i18n "otherPosts" }}">
     <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
     <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>

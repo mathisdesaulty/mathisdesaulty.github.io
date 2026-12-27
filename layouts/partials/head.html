@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="{{ $i18nCss.RelPermalink }}" integrity="{{ $i18nCss.Data.Integrity }}">
 {{ $zoomCss := resources.Get "css/zoom.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $zoomCss.RelPermalink }}" integrity="{{ $zoomCss.Data.Integrity }}">
+{{ if .IsPage }}{{ $fbCss := resources.Get "css/feedback.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $fbCss.RelPermalink }}" integrity="{{ $fbCss.Data.Integrity }}">{{ end }}
 {{ if .IsHome }}{{ $projCss := resources.Get "css/projects.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $projCss.RelPermalink }}" integrity="{{ $projCss.Data.Integrity }}">{{ end }}
 {{ if .IsPage }}{{ $zoomJs := resources.Get "js/zoom.js" | minify | fingerprint }}
