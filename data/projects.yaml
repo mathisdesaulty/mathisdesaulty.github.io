@@ -6,6 +6,12 @@
 #   description_en : texte EN (optionnel, sinon la version FR est utilisée)
 #   lang        : langage principal (optionnel, affiché en badge)
 
+- name: "agent-memforensics"
+  url: "https://github.com/mathisdesaulty/agent-memforensics"
+  description: "Plugins Volatility3 et des règles YARA pour récupérer les artefacts d'agents IA à partir de sauvegardes de la mémoire vive."
+  description_en: "Volatility3 plugins and YARA rules to recover AI agent artifacts from RAM dumps."
+  lang: "python"
+
 - name: "Contribution iLEAPP"
   url: "https://github.com/abrignoni/ILEAPP"
   description: "iOS Logs, Events, And Plists Parser."
