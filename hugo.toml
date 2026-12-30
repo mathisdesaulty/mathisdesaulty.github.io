@@ -33,15 +33,15 @@ theme = "nullbyte"
 # L'anglais est servi sous /en/ : seules les pages qui ont un fichier
 # *.en.md (ex. index.en.md dans un bundle) y apparaissent.
 [languages.fr]
-  languageCode = "fr-fr"
-  languageName = "Français"
+  locale = "fr-fr"
+  label = "Français"
   weight = 1
   [languages.fr.params]
     description = "Forensic | Analyses de malware | Reverse engineering | Cryptographie"
 
 [languages.en]
-  languageCode = "en-us"
-  languageName = "English"
+  locale = "en-us"
+  label = "English"
   weight = 2
   [languages.en.params]
     description = "Forensics | Malware analysis | Reverse engineering | Cryptography"
